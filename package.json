@@ -1,0 +1,51 @@
+{
+  "name": "baaaton-lock",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP & A2A supply-chain lockfile CLI — 0-token, 1ms schema drift detection, tool poisoning scan, and Ed25519 threat blocklist verification.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "baaaton-lock": "./bin/baaaton-lock.js"
+  },
+  "exports": {
+    "./canonical": "./src/canonical.js",
+    "./prober": "./src/prober.js",
+    "./oracle": "./src/oracle.js",
+    "./config-loader": "./src/config_loader.js",
+    "./cli": "./src/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "a2a",
+    "security",
+    "supply-chain",
+    "lockfile",
+    "tool-poisoning",
+    "rug-pull",
+    "ai-agents",
+    "ci",
+    "github-action"
+  ],
+  "homepage": "https://github.com/stevepark0826/baaaton-lock#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stevepark0826/baaaton-lock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stevepark0826/baaaton-lock/issues"
+  }
+}

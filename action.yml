@@ -1,0 +1,45 @@
+name: 'BaaaTON MCP & A2A Lockfile Verify'
+description: 'Zero-dependency CI check for MCP/A2A schema drift, tool poisoning, and Ed25519-signed threat blocklist status.'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  lockfile:
+    description: 'Path to mcp-lock.json'
+    required: false
+    default: 'mcp-lock.json'
+  strict:
+    description: 'Fail on any schema, description, or tool addition change'
+    required: false
+    default: 'false'
+  offline:
+    description: 'Skip external oracle lookups and run local probe/diff only'
+    required: false
+    default: 'false'
+  node-version:
+    description: 'Node.js runtime version (>= 20)'
+    required: false
+    default: '20'
+  package-spec:
+    description: 'npm package version spec to execute'
+    required: false
+    default: 'baaaton-lock@1.0.0'
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Verify MCP & A2A Lockfile
+      shell: bash
+      env:
+        INPUT_LOCKFILE: ${{ inputs.lockfile }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_OFFLINE: ${{ inputs.offline }}
+        INPUT_PACKAGE_SPEC: ${{ inputs.package-spec }}
+      run: |
+        ARGS=(verify --lockfile "$INPUT_LOCKFILE")
+        if [ "$INPUT_STRICT" = "true" ]; then ARGS+=(--strict); fi
+        if [ "$INPUT_OFFLINE" = "true" ]; then ARGS+=(--offline); fi
+        npx --yes "$INPUT_PACKAGE_SPEC" "${ARGS[@]}"
