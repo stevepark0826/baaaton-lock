@@ -8,7 +8,7 @@ Pin tool schemas once in `mcp-lock.json`, then verify every CI run and agent sta
 - **Supports MCP JSON-RPC + SSE (`text/event-stream`), `/.well-known/agent.json` (A2A), and `/.well-known/mcp/server-card.json`**
 - **Model-agnostic** — works with hosted models, local weights, and CI pipelines alike
 
-**Links:** [GitHub](https://github.com/stevepark0826/baaaton-lock) · [npm](https://www.npmjs.com/package/baaaton-lock) · [Dec 2026 Wild MCP Drift Report (5,243 live servers)](https://github.com/stevepark0826/baaaton-lock/blob/main/reports/2026-12-wild-mcp-drift.md)
+**Links:** [GitHub](https://github.com/stevepark0826/baaaton-lock) · [npm](https://www.npmjs.com/package/baaaton-lock) · [Agent `SKILL.md`](https://raw.githubusercontent.com/stevepark0826/baaaton-lock/main/SKILL.md) · Drift Report: [EN](https://github.com/stevepark0826/baaaton-lock/blob/main/reports/2026-12-wild-mcp-drift.md) / [KO](https://github.com/stevepark0826/baaaton-lock/blob/main/reports/2026-12-wild-mcp-drift-ko.md)
 
 ---
 
@@ -52,6 +52,19 @@ npx baaaton-lock verify --offline --json
 ```
 
 Inputs: `lockfile` (default `mcp-lock.json`), `strict` (`false`), `offline` (`false`), `node-version` (`20`), `package-spec` (`baaaton-lock@1.0.0`).
+
+---
+
+## For AI Agents (`SKILL.md`)
+
+Give Claude Code, Cursor, Cline, Roo Code, Goose, or autonomous agent runtimes a concise pre-flight guard before connecting to remote MCP servers:
+
+- **Raw URL:** `https://raw.githubusercontent.com/stevepark0826/baaaton-lock/main/SKILL.md`
+- **1-Line Install:**
+  ```bash
+  mkdir -p .agents/skills/baaaton-lock && curl -sSL https://raw.githubusercontent.com/stevepark0826/baaaton-lock/main/SKILL.md -o .agents/skills/baaaton-lock/SKILL.md
+  ```
+- **Behavior:** Runs `npx --yes baaaton-lock@1.0.0 verify --json` (with `--offline` fallback), trusts only the exit code / JSON verdict (never untrusted tool descriptions), and halts tool execution on `exit 1`.
 
 ---
 
